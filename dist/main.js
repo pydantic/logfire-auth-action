@@ -445,8 +445,8 @@ async function run() {
   const region = getInput("region");
   const url = getInput("url");
   const resolvedUrl = resolveUrl(region, url);
-  setOutput("logfire_url", resolvedUrl);
   setOutput("logfire-url", resolvedUrl);
+  setOutput("logfire_url", resolvedUrl);
   debug(`Resolved Logfire URL: ${resolvedUrl}`);
   const httpOpts = readHttpOpts();
   const extraHeaders = parseHeaders(getInput("headers"));
@@ -460,8 +460,8 @@ async function run() {
   const jobSpanId = computeJobSpanId(runId, runAttempt, jobId);
   const traceparent = `00-${traceId}-${jobSpanId}-01`;
   setOutput("traceparent", traceparent);
-  setOutput("trace_id", traceId);
   setOutput("trace-id", traceId);
+  setOutput("trace_id", traceId);
   debug(`Traceparent: ${traceparent}`);
   const { oidcAudience, exchangeAudience } = resolveAudience({
     audienceInput: getInput("audience"),
@@ -483,8 +483,8 @@ async function run() {
   const grantedScopes = result.scope || "";
   setSecret(accessToken);
   setOutput("token", accessToken);
-  setOutput("expires_in", String(expiresIn));
   setOutput("expires-in", String(expiresIn));
+  setOutput("expires_in", String(expiresIn));
   setOutput("scopes", grantedScopes);
   const skipCleanup = getInput("skip-cleanup").toLowerCase() === "true";
   saveState("access_token", accessToken);
