@@ -51,20 +51,20 @@ outputs:
     description: 'Short-lived Logfire workload access token (JWT). Use it as a bearer token for the API, OTLP intake, gateway proxy, etc. — scopes are determined by the trust policy.'
   traceparent:
     description: 'W3C traceparent header value linking to this workflow run'
-  trace_id:
+  trace-id:
     description: 'Trace ID for this workflow run (deterministic from run context)'
-  expires_in:
+  expires-in:
     description: 'Token TTL in seconds (set by the trust policy)'
   scopes:
     description: 'Granted scopes (may be narrower than requested if the policy narrows them)'
-  logfire_url:
-    description: 'Resolved Logfire API URL'
-  trace-id:
-    description: 'Deprecated alias for "trace_id". Will be removed in v2.'
-  expires-in:
-    description: 'Deprecated alias for "expires_in". Will be removed in v2.'
   logfire-url:
-    description: 'Deprecated alias for "logfire_url". Will be removed in v2.'
+    description: 'Resolved Logfire API URL'
+  trace_id:
+    description: 'Alias for "trace-id".'
+  expires_in:
+    description: 'Alias for "expires-in".'
+  logfire_url:
+    description: 'Alias for "logfire-url".'
 
 runs:
   using: 'node24'

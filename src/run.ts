@@ -239,9 +239,8 @@ export async function run(): Promise<void> {
   const url = getInput('url');
   const resolvedUrl = resolveUrl(region, url);
 
-  setOutput('logfire_url', resolvedUrl);
-  // Deprecated dash-separated alias; remove in v2.
   setOutput('logfire-url', resolvedUrl);
+  setOutput('logfire_url', resolvedUrl);
   debug(`Resolved Logfire URL: ${resolvedUrl}`);
 
   const httpOpts = readHttpOpts();
@@ -264,9 +263,8 @@ export async function run(): Promise<void> {
   const traceparent = `00-${traceId}-${jobSpanId}-01`;
 
   setOutput('traceparent', traceparent);
-  setOutput('trace_id', traceId);
-  // Deprecated dash-separated alias; remove in v2.
   setOutput('trace-id', traceId);
+  setOutput('trace_id', traceId);
   debug(`Traceparent: ${traceparent}`);
 
   // 3. Resolve the audience.
@@ -301,9 +299,8 @@ export async function run(): Promise<void> {
   setSecret(accessToken);
 
   setOutput('token', accessToken);
-  setOutput('expires_in', String(expiresIn));
-  // Deprecated dash-separated alias; remove in v2.
   setOutput('expires-in', String(expiresIn));
+  setOutput('expires_in', String(expiresIn));
   setOutput('scopes', grantedScopes);
 
   // 6. Save state for the post-action revocation step. `skip-cleanup` is
